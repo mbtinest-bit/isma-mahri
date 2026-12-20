@@ -60,7 +60,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         {/* الشعار والعنوان */}
         <div className="text-center mb-10">
-          <h1 className="text-4xl font-bold text-primary mb-2">اسمع مهري</h1>
+          <h1 className="text-4xl font-bold text-primary mb-2">مهري</h1>
           <p className="text-muted text-sm">زواج إسلامي مبني على التوافق الحقيقي</p>
         </div>
 
