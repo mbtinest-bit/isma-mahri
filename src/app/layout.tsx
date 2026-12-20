@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "اسمع مهري",
+  title: "مهري",
   description: "تطبيق زواج إسلامي مبني على التوافق الحقيقي",
 };
 
