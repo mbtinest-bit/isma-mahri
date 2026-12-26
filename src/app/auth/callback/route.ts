@@ -4,7 +4,10 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/pledge";
+
+  // نقبل مسارات داخل الموقع فقط (حماية من التحويل لموقع خارجي)
+  const rawNext = searchParams.get("next") ?? "/pledge";
+  const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/pledge";
 
   if (code) {
     const supabase = await createClient();
@@ -14,6 +17,9 @@ export async function GET(request: Request) {
     }
   }
 
-  // إذا صار خطأ يرجع لصفحة الدخول
+  // رابط استعادة كلمة المرور منتهي أو فتحه من متصفح مختلف
+  if (next.startsWith("/reset-password")) {
+    return NextResponse.redirect(`${origin}/forgot-password?error=link`);
+  }
   return NextResponse.redirect(`${origin}/`);
 }
