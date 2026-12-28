@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { DotsMenu, Modal, PageHeader, inputClass } from "@/components/ui";
+import { ReportModal } from "@/components/report-modal";
 import { useApp } from "@/lib/app-context";
 import { signedUrlMap } from "@/lib/photos";
 import { MARITAL_LABELS, compatClasses, errMsg, formatMoney, isOnline, lastSeenText } from "@/lib/format";
@@ -76,6 +77,7 @@ export default function UserPage() {
   const [writing, setWriting] = useState(false);
   const [text, setText] = useState("");
   const [confirmBlock, setConfirmBlock] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -185,7 +187,12 @@ export default function UserPage() {
   return (
     <main dir="rtl" className="min-h-screen bg-[#0b0b0e] text-white">
       <PageHeader title={p.display_name}>
-        <DotsMenu items={[{ label: "حظر المستخدم", danger: true, onClick: () => setConfirmBlock(true) }]} />
+        <DotsMenu
+          items={[
+            { label: "الإبلاغ عن المستخدم", danger: true, onClick: () => setReporting(true) },
+            { label: "حظر المستخدم", danger: true, onClick: () => setConfirmBlock(true) },
+          ]}
+        />
       </PageHeader>
 
       <div className="max-w-xl mx-auto p-4 pb-32 space-y-4">
@@ -316,6 +323,14 @@ export default function UserPage() {
           </button>
         </div>
       </Modal>
+
+      <ReportModal
+        open={reporting}
+        userId={p.id}
+        userName={p.display_name}
+        onClose={() => setReporting(false)}
+        onBlock={() => setConfirmBlock(true)}
+      />
 
       <Modal open={confirmBlock} title={`حظر ${p.display_name}؟`} onClose={() => !busy && setConfirmBlock(false)}>
         <p className="text-sm text-zinc-400 leading-relaxed">
