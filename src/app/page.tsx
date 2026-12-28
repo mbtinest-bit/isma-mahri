@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { authError } from "@/lib/auth-errors";
+import { ENABLE_GOOGLE_LOGIN } from "@/lib/config";
 
 type Msg = { text: string; kind: "ok" | "err" } | null;
 
@@ -174,6 +175,8 @@ export default function LoginPage() {
             )}
           </form>
 
+          {ENABLE_GOOGLE_LOGIN && (
+            <>
           <div className="flex items-center gap-3 my-6">
             <div className="flex-1 h-px bg-border"></div>
             <span className="text-muted text-sm">أو</span>
@@ -217,6 +220,8 @@ export default function LoginPage() {
               الخصوصية
             </Link>
           </p>
+            </>
+          )}
 
           <p className="text-center text-sm text-muted mt-6">
             {isSignUp ? "عندك حساب؟" : "ما عندك حساب؟"}{" "}
