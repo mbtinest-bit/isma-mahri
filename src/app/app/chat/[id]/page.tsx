@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Avatar, BackButton, DotsMenu, Modal } from "@/components/ui";
+import { ReportModal } from "@/components/report-modal";
 import { IconSend } from "@/components/icons";
 import { useApp } from "@/lib/app-context";
 import { signedUrlMap } from "@/lib/photos";
@@ -49,6 +50,7 @@ export default function ChatPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [confirm, setConfirm] = useState<null | "delete" | "block">(null);
+  const [reporting, setReporting] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   const loadConv = useCallback(async () => {
@@ -201,6 +203,7 @@ export default function ChatPage() {
         </Link>
         <DotsMenu
           items={[
+            { label: "الإبلاغ عن المستخدم", danger: true, onClick: () => setReporting(true) },
             { label: "حذف المحادثة", danger: true, onClick: () => setConfirm("delete") },
             { label: "حظر المستخدم", danger: true, onClick: () => setConfirm("block") },
           ]}
@@ -296,6 +299,14 @@ export default function ChatPage() {
           </button>
         </div>
       )}
+
+      <ReportModal
+        open={reporting}
+        userId={conv.other_id}
+        userName={conv.other_name}
+        onClose={() => setReporting(false)}
+        onBlock={() => setConfirm("block")}
+      />
 
       <Modal
         open={confirm !== null}
