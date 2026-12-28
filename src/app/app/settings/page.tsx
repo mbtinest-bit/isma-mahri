@@ -59,6 +59,7 @@ export default function SettingsPage() {
         <Item href="/reset-password">تغيير كلمة المرور</Item>
         <Item href="/app/settings/blocked">قائمة المحظورين</Item>
         <Item href="/app/settings/privacy">سياسة الخصوصية</Item>
+        <Item href="/support">الدعم والتواصل</Item>
         <Item href="/app/settings/terms">شروط الاستخدام</Item>
 
         <div className="pt-4 space-y-3">
